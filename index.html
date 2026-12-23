@@ -25,7 +25,7 @@ header a{text-decoration:none}header a:hover{text-decoration:underline}
 .meta{font-size:15px;color:var(--dim);margin-top:12px}
 /* accueil */
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding:34px 0 72px}
-.hero p{margin-top:20px}.hero .by{margin:0 0 18px;font:700 clamp(28px,3.4vw,40px)/1.1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.02em;color:var(--lime)}.hero .dl{margin-top:28px}
+.hero p{margin-top:20px}.by{margin:18px 0 26px;max-width:none;text-align:center;white-space:nowrap;font:700 clamp(28px,8.4vw,96px)/1.05 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.03em;color:var(--lime)}.hero .dl{margin-top:28px}
 .scene{position:relative;aspect-ratio:7/5.4;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#33472f}
 .scene>svg{position:absolute;inset:0;width:100%;height:100%}
 .perso{position:absolute;left:37%;bottom:21%;width:24%;translate:-50% 0;filter:drop-shadow(0 10px 0 #0004)}
@@ -60,9 +60,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:15px;color
 <body>
 <div class="w">
 <header><a class="logo" href="#"><img src="img/icon.png" alt="">Kompagnon</a><a class="hid" href="#equipe">Équipe</a><a class="hid" href="#dofus">Dofus</a><a class="hid" href="#quetes">Quêtes</a><a class="hid" href="#chasses">Chasses</a><a href="#installer">Installer</a></header>
+<p class="by">Développé par Blayto</p>
 <section class="hero">
   <div>
-    <p class="by">Développé par Blayto</p>
     <h1>Une touche pour changer de perso. Un guide pour tous tes Dofus.</h1>
     <p>Kompagnon s'affiche par-dessus Dofus 3. Tu passes d'un compte à l'autre dans ton ordre, tu sais toujours quelle quête faire ensuite, et tu résous tes chasses aux trésors.</p>
     <a class="dl" data-dl href="https://github.com/blayto35/kompagnon/releases/latest/download/Kompagnon-Installation.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Télécharger pour Windows</a>
