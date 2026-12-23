@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kompagnon pour Dofus</title>
+<meta name="description" content="Change de personnage avec une touche, suis les quêtes des Dofus et toutes les quêtes du jeu dans l'ordre. Application Windows pour Dofus 3.">
+<meta property="og:title" content="Kompagnon pour Dofus"><meta property="og:description" content="Une touche pour changer de perso, un guide pour tous tes Dofus.">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{color-scheme:dark;--bg:#171c18;--panel:#212822;--raise:#2c352d;--line:#39443a;--ink:#eef2e6;--dim:#b3bfae;--lime:#bfdc3a;--gold:#f0b94d;--deep:#1c2208}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,56px)}h2{font-size:clamp(30px,3.8vw,42px)}h3{font-size:19px;margin:0 0 4px}
+p{margin:14px 0 0;max-width:58ch}img{max-width:100%;height:auto;display:block}a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+header{display:flex;align-items:center;gap:22px;padding:18px 0}
+header a{text-decoration:none}header a:hover{text-decoration:underline}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-right:auto}.logo img{width:36px}
+.dl{display:inline-flex;align-items:center;gap:12px;background:var(--lime);color:var(--deep);font-weight:700;font-size:19px;padding:15px 26px;border-radius:12px;text-decoration:none;transition:transform .12s}
+.dl:hover{transform:translateY(-2px);background:#cdea46}.dl svg{width:22px;flex:none}
+.meta{font-size:15px;color:var(--dim);margin-top:12px}
+/* accueil */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding:34px 0 72px}
+.hero p{margin-top:20px}.hero .dl{margin-top:28px}
+.scene{position:relative;aspect-ratio:7/5.4;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#33472f}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.perso{position:absolute;left:37%;bottom:21%;width:24%;translate:-50% 0;filter:drop-shadow(0 10px 0 #0004)}
+.perso.in{animation:in .22s ease-out}@keyframes in{from{transform:translateY(14px) scale(.9);opacity:.2}}
+.name{position:absolute;left:37%;translate:-50% 0;bottom:11%;background:#171c18e0;border-radius:7px;padding:3px 12px;font-weight:600;font-size:15px;white-space:nowrap}
+.bar{position:absolute;left:50%;translate:-50% 0;top:14px;display:flex;gap:4px;padding:5px;background:#171c18d9;border-radius:12px}
+.bar button{width:46px;height:46px;padding:0;border:2px solid transparent;border-radius:9px;background:none;opacity:.6;cursor:pointer}.bar button:hover{opacity:1}
+.bar .on{opacity:1;border-color:var(--lime);background:#bfdc3a33}.bar img{width:100%;height:100%;object-fit:contain}
+.mini{position:absolute;right:16px;bottom:16px;width:39%;background:#212822cc;border:2px solid var(--lime);border-radius:11px;padding:10px 13px;font-size:14px;line-height:1.35}
+.mini b{display:block;font-size:15px}.mini span{color:var(--dim)}.mini div{display:flex;gap:8px;margin-top:7px}.mini div::before{content:"";width:14px;height:14px;flex:none;margin-top:2px;border:2px solid var(--dim);border-radius:4px}
+.mini .ok::before{background:var(--lime);border-color:var(--lime)}
+.try{display:flex;align-items:center;gap:14px;margin-top:16px;color:var(--dim)}
+.key{font-family:inherit;font-size:20px;font-weight:700;line-height:1;color:var(--ink);background:var(--raise);border:1px solid var(--line);border-bottom-width:5px;border-radius:9px;padding:13px 20px;cursor:pointer}
+.key:active,.key.dn{transform:translateY(3px);border-bottom-width:2px;background:var(--lime);color:var(--deep)}
+/* parties */
+.part{padding:80px 0}.part .w{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.part ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:18px}.part li p{margin:0;color:var(--dim)}
+.shot{width:min(400px,100%);margin-inline:auto;border-radius:12px;box-shadow:0 24px 50px #0008}
+.lime{background:var(--lime);color:var(--deep)}.lime li p{color:#3a4511}
+.duo{display:grid;grid-template-columns:1fr 1fr;align-items:start}.duo{gap:16px}.duo .shot{width:100%}.duo .shot+.shot{margin-top:48px}
+.eggs{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px}.eggs img{width:62px}
+.panel{background:var(--panel)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;list-style:none;padding:0;margin:36px 0 40px}
+.steps li{counter-increment:s;border-top:3px solid var(--lime);padding-top:16px}.steps p{margin:0;color:var(--dim)}
+.qa{padding:80px 0}.qa dl{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;margin:34px 0 0}.qa dt{font-weight:700;font-size:19px}.qa dd{margin:6px 0 0;color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:15px;color:var(--dim)}footer p{max-width:none;margin:0}
+@media(max-width:900px){.hero,.part .w{grid-template-columns:1fr;gap:38px}.hero{padding-top:14px}.part{padding:60px 0}.part .txt{order:-1}.steps,.qa dl{grid-template-columns:1fr}}
+@media(max-width:520px){header .hid{display:none}.dl{width:100%;justify-content:center;font-size:17px;padding-inline:14px}.bar button{width:38px;height:38px}.mini{font-size:13px;width:47%;padding:8px 10px;right:8px;bottom:8px}.mini b{font-size:13px}.mini .x{display:none}.perso,.name{left:26%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><a class="logo" href="#"><img src="img/icon.png" alt="">Kompagnon</a><a class="hid" href="#equipe">Équipe</a><a class="hid" href="#dofus">Dofus</a><a class="hid" href="#quetes">Quêtes</a><a href="#installer">Installer</a></header>
+<section class="hero">
+  <div>
+    <h1>Une touche pour changer de perso. Un guide pour tous tes Dofus.</h1>
+    <p>Kompagnon s'affiche par-dessus Dofus 3. Tu passes d'un compte à l'autre dans ton ordre, et tu sais toujours quelle quête faire ensuite.</p>
+    <a class="dl" data-dl href="https://github.com/blayto35/kompagnon/releases/latest/download/Kompagnon-Installation.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Télécharger pour Windows</a>
+    <div class="meta">Gratuit, 141 Mo, Windows 10 et 11</div>
+  </div>
+  <div>
+    <div class="scene">
+      <svg viewBox="0 0 700 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e9b558"/><stop offset="1" stop-color="#dfd98a"/></linearGradient></defs>
+        <path fill="url(#sky)" d="M0 0h700v540H0z"/><circle cx="560" cy="120" r="52" fill="#fff3c4"/>
+        <path fill="#a9b867" d="M0 230c90-70 170-60 250-10s150-60 250-50 130 40 200 20v350H0z"/>
+        <path fill="#86a04a" d="M0 290c120-50 220-10 330 0s240-60 370-20v270H0z"/>
+        <g><path fill="#5d4a35" d="M150 176h52l10 104h-72z"/><path fill="#46371f" d="M184 176h18l10 104h-22z"/><path fill="#b9532f" d="M142 178l34-42 34 42z"/><path fill="#8d3b20" d="M176 136l34 42h-24z"/><g stroke="#f3ead0" stroke-width="7" stroke-linecap="round"><path d="M176 184l-52-34M176 184l34-52M176 184l52 34M176 184l-34 52"/></g><circle cx="176" cy="184" r="7" fill="#46371f"/></g>
+        <path fill="#5f7f37" d="M0 350c160-50 300-20 420-10s200-30 280-10v210H0z"/>
+        <g id="tiles"></g>
+        <g fill="#3b5527"><circle cx="50" cy="330" r="52"/><circle cx="6" cy="350" r="60"/><circle cx="640" cy="300" r="50"/><circle cx="694" cy="318" r="58"/></g><g fill="#2c421d"><path d="M50 330m-10 50a52 52 0 0 0 60-40a60 60 0 0 1-60 40z"/><path d="M44 370h12v44H44zM634 340h12v44h-12z"/></g>
+      </svg>
+      <img class="perso" id="perso" src="img/c8.png" alt=""><div class="name" id="name" aria-live="polite">Brakmoule</div>
+      <div class="bar" id="bar"></div>
+      <div class="mini"><b id="qn"></b><span id="qz"></span><div class="ok" id="q1"></div><div class="x" id="q2"></div></div>
+    </div>
+    <div class="try"><button class="key" id="f3">F3</button><span>Essaie : clique ici ou appuie sur F3, comme en jeu.</span></div>
+  </div>
+</section>
+</div>
+
+<section class="part lime" id="equipe"><div class="w">
+  <img class="shot" src="img/equipe.webp" width="920" height="1400" alt="Onglet Équipe : quatre personnages dans l'ordre choisi et leurs touches">
+  <div class="txt"><h2>Tes comptes, dans ton ordre</h2>
+  <ul><li><h3>Reconnus tout seuls</h3><p>Connecte tes personnages : ils apparaissent avec leur logo de classe.</p></li>
+  <li><h3>La touche que tu veux</h3><p>Suivant, précédent, ou une touche par personnage. Les boutons de souris marchent aussi.</p></li>
+  <li><h3>L'ordre sous les yeux</h3><p>Une petite barre montre tes classes par-dessus le jeu et entoure celle que tu joues.</p></li></ul></div>
+</div></section>
+
+<section class="part" id="dofus"><div class="w">
+  <div class="txt"><h2>27 Dofus, de la première quête à la dernière</h2>
+  <div class="eggs"><img src="img/argente.png" alt="Dofus Argenté"><img src="img/cawotte.png" alt="Dofus Cawotte"><img src="img/emeraude.png" alt="Dofus Émeraude"><img src="img/pourpre.png" alt="Dofus Pourpre"><img src="img/turquoise.png" alt="Dofus Turquoise"><img src="img/ivoire.png" alt="Dofus Ivoire"><img src="img/ebene.png" alt="Dofus Ébène"><img src="img/ocre.png" alt="Dofus Ocre"></div>
+  <ul><li><h3>Rangés dans l'ordre où les faire</h3><p>Le prochain Dofus et la prochaine quête sont entourés en vert.</p></li>
+  <li><h3>Les ressources à cocher</h3><p>Note ce que tu possèdes. Un clic sur un nom le copie pour l'hôtel de vente.</p></li>
+  <li><h3>Tu as déjà commencé ?</h3><p>Coche ta dernière quête : toutes celles qu'il fallait faire avant se cochent aussi.</p></li></ul></div>
+  <div class="duo"><img class="shot" src="img/quetes-dofus.webp" width="920" height="1400" alt="Quêtes du Dofus Émeraude, avec objectifs et positions" loading="lazy"><img class="shot" src="img/ressources.webp" width="920" height="1400" alt="Ressources du Dofus Forgelave à cocher" loading="lazy"></div>
+</div></section>
+
+<section class="part panel" id="quetes"><div class="w">
+  <img class="shot" src="img/toutes.webp" width="920" height="1400" alt="Onglet Toutes les quêtes, par palier de niveau" loading="lazy">
+  <div class="txt"><h2>Et si tu faisais toutes les quêtes ?</h2>
+  <p>Plus de 1 000 quêtes, du niveau 1 au niveau 200, dans un seul parcours.</p>
+  <ul><li><h3>Moins d'allers-retours</h3><p>L'ordre respecte les prérequis, puis enchaîne les quêtes proches les unes des autres.</p></li>
+  <li><h3>Adapté à ton personnage</h3><p>Les quêtes d'une autre classe ou d'un autre alignement disparaissent de la liste.</p></li>
+  <li><h3>Chacun sa progression</h3><p>Le guide suit le personnage que tu joues. Tu peux aussi cocher pour toute l'équipe.</p></li></ul></div>
+</div></section>
+
+<section class="part" id="installer"><div class="w" style="display:block">
+  <h2>Installe-le en une minute</h2>
+  <ol class="steps"><li><h3>Télécharge et ouvre le fichier</h3><p>L'installation démarre toute seule, sans rien à régler.</p></li>
+  <li><h3>Passe l'avertissement de Windows</h3><p>L'appli n'a pas de signature payante. Clique sur « Informations complémentaires », puis « Exécuter quand même ».</p></li>
+  <li><h3>Connecte tes personnages</h3><p>Mets-les dans l'ordre, reviens dans Dofus et appuie sur F3.</p></li></ol>
+  <a class="dl" data-dl href="https://github.com/blayto35/kompagnon/releases/latest/download/Kompagnon-Installation.exe">Télécharger Kompagnon</a>
+</div></section>
+
+<section class="qa panel"><div class="w"><h2>Bon à savoir</h2><dl>
+  <div><dt>L'appli joue-t-elle à ma place ?</dt><dd>Non. Elle lit le titre des fenêtres Dofus et change celle qui est devant. Elle n'envoie ni touche ni clic au jeu.</dd></div>
+  <div><dt>Est-ce autorisé par Ankama ?</dt><dd>Kompagnon n'est ni validé ni approuvé par Ankama. Consulte les conditions d'utilisation du jeu : tu l'utilises sous ta responsabilité.</dd></div>
+  <div><dt>Mes données partent-elles quelque part ?</dt><dd>Non. Ta progression reste sur ton ordinateur, et l'appli ne demande jamais tes identifiants.</dd></div>
+  <div><dt>D'où viennent les quêtes ?</dt><dd>De DofusDB. L'ordre est calculé à partir de ces données, et quelques ressources peuvent manquer.</dd></div>
+</dl></div></section>
+<footer><div class="w"><p>Kompagnon est un projet de fan, sans lien avec Ankama. Dofus, ses noms et ses illustrations appartiennent à Ankama. Données : DofusDB.</p></div></footer>
+
+<script>
+{
+  const $ = i => document.getElementById(i);
+  const team = [
+    { n: 'Brakmoule', c: 8, q: "Naissance d'une vocation", z: 'Dofus Émeraude', a: 'Parler au donneur de quête', b: 'Réunir les objets' },
+    { n: 'Soinette', c: 7, q: 'Le château du Wa', z: 'Dofus Cawotte', a: "Rejoindre l'île", b: 'Entrer au château' },
+    { n: 'Flechevive', c: 9, q: 'Balade en forêt', z: 'Dofus Argenté', a: 'Aller en forêt', b: 'Revenir à Astrub' },
+    { n: 'Bambouzle', c: 12, q: 'Ultime réminiscence', z: 'Dofus Émeraude', a: 'Préparer le combat', b: 'Terminer la série' },
+  ];
+  let cur = 0;
+  $('tiles').innerHTML = [...Array(40)].map((_, i) => { const r = i / 8 | 0, c = i % 8, x = 262 + (c - r - 1.5) * 50, y = 330 + (c + r - 3) * 25; return `<path d="M${x} ${y - 24}l48 24-48 24-48-24z" fill="${(r + c) % 2 ? '#739443' : '#7da04a'}"/>`; }).join('');
+  $('bar').innerHTML = team.map((t, i) => `<button data-i="${i}" aria-label="Passer sur ${t.n}"><img src="img/c${t.c}.png" alt=""></button>`).join('');
+  const show = (i, anim = true) => {
+    cur = (i + team.length) % team.length; const t = team[cur], p = $('perso');
+    p.src = `img/c${t.c}.png`; if (anim) { p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); }
+    for (const [id, k] of [['name', 'n'], ['qn', 'q'], ['qz', 'z'], ['q1', 'a'], ['q2', 'b']]) $(id).textContent = t[k];
+    [...$('bar').children].forEach((b, k) => b.classList.toggle('on', k === cur));
+  };
+  $('bar').onclick = e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); };
+  $('f3').onclick = () => show(cur + 1);
+  addEventListener('keydown', e => { if (e.key === 'F3' || e.key === 'F2') { e.preventDefault(); if (e.repeat) return; show(cur + (e.key === 'F3' ? 1 : -1)); if (e.key === 'F3') { $('f3').classList.add('dn'); setTimeout(() => $('f3').classList.remove('dn'), 120); } } });
+  show(0, false);
+}
+</script>
+</body></html>
