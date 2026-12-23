@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kompagnon pour Dofus</title>
-<meta name="description" content="Change de personnage avec une touche, suis les quêtes des Dofus et toutes les quêtes du jeu dans l'ordre. Application Windows pour Dofus 3.">
+<meta name="description" content="Change de personnage avec une touche, suis les quêtes des Dofus et toutes les quêtes du jeu dans l'ordre, résous tes chasses aux trésors. Application Windows pour Dofus 3.">
 <meta property="og:title" content="Kompagnon pour Dofus"><meta property="og:description" content="Une touche pour changer de perso, un guide pour tous tes Dofus.">
 <link rel="icon" href="img/icon.png">
 <style>
@@ -25,7 +25,7 @@ header a{text-decoration:none}header a:hover{text-decoration:underline}
 .meta{font-size:15px;color:var(--dim);margin-top:12px}
 /* accueil */
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding:34px 0 72px}
-.hero p{margin-top:20px}.hero .dl{margin-top:28px}
+.hero p{margin-top:20px}.hero .by{margin:0 0 18px;font:700 clamp(28px,3.4vw,40px)/1.1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.02em;color:var(--lime)}.hero .dl{margin-top:28px}
 .scene{position:relative;aspect-ratio:7/5.4;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#33472f}
 .scene>svg{position:absolute;inset:0;width:100%;height:100%}
 .perso{position:absolute;left:37%;bottom:21%;width:24%;translate:-50% 0;filter:drop-shadow(0 10px 0 #0004)}
@@ -59,11 +59,12 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:15px;color
 </head>
 <body>
 <div class="w">
-<header><a class="logo" href="#"><img src="img/icon.png" alt="">Kompagnon</a><a class="hid" href="#equipe">Équipe</a><a class="hid" href="#dofus">Dofus</a><a class="hid" href="#quetes">Quêtes</a><a href="#installer">Installer</a></header>
+<header><a class="logo" href="#"><img src="img/icon.png" alt="">Kompagnon</a><a class="hid" href="#equipe">Équipe</a><a class="hid" href="#dofus">Dofus</a><a class="hid" href="#quetes">Quêtes</a><a class="hid" href="#chasses">Chasses</a><a href="#installer">Installer</a></header>
 <section class="hero">
   <div>
+    <p class="by">Développé par Blayto</p>
     <h1>Une touche pour changer de perso. Un guide pour tous tes Dofus.</h1>
-    <p>Kompagnon s'affiche par-dessus Dofus 3. Tu passes d'un compte à l'autre dans ton ordre, et tu sais toujours quelle quête faire ensuite.</p>
+    <p>Kompagnon s'affiche par-dessus Dofus 3. Tu passes d'un compte à l'autre dans ton ordre, tu sais toujours quelle quête faire ensuite, et tu résous tes chasses aux trésors.</p>
     <a class="dl" data-dl href="https://github.com/blayto35/kompagnon/releases/latest/download/Kompagnon-Installation.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Télécharger pour Windows</a>
     <div class="meta">Gratuit, 141 Mo, Windows 10 et 11</div>
   </div>
@@ -111,7 +112,16 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:15px;color
   <p>Plus de 1 000 quêtes, du niveau 1 au niveau 200, dans un seul parcours.</p>
   <ul><li><h3>Moins d'allers-retours</h3><p>L'ordre respecte les prérequis, puis enchaîne les quêtes proches les unes des autres.</p></li>
   <li><h3>Adapté à ton personnage</h3><p>Les quêtes d'une autre classe ou d'un autre alignement disparaissent de la liste.</p></li>
+  <li><h3>L'alignement à part</h3><p>Bonta ou Brâkmar : un onglet range ces quêtes par niveau d'alignement, avec l'ordre de ton choix.</p></li>
   <li><h3>Chacun sa progression</h3><p>Le guide suit le personnage que tu joues. Tu peux aussi cocher pour toute l'équipe.</p></li></ul></div>
+</div></section>
+
+<section class="part lime" id="chasses"><div class="w">
+  <div class="txt"><h2>Tes chasses aux trésors, indice par indice</h2>
+  <ul><li><h3>Position, direction, indice</h3><p>L'appli te donne la carte où aller et garde ta position pour l'indice suivant.</p></li>
+  <li><h3>/travel déjà copié</h3><p>Il ne te reste qu'à le coller dans le chat du jeu.</p></li>
+  <li><h3>Elle apprend avec toi</h3><p>Certaines zones ont encore peu d'indices. Ceux que tu trouves toi-même sont retenus pour la prochaine fois.</p></li></ul></div>
+  <img class="shot" src="img/chasses.webp" width="920" height="1400" alt="Onglet Chasses : position trouvée, directions et liste d'indices" loading="lazy">
 </div></section>
 
 <section class="part" id="installer"><div class="w" style="display:block">
@@ -128,7 +138,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:15px;color
   <div><dt>Mes données partent-elles quelque part ?</dt><dd>Ta progression reste sur ton ordinateur, et l'appli ne demande jamais tes identifiants. Elle contacte GitHub pour les mises à jour et DofusDB pour les chasses : seules la position et la direction cherchées lui sont envoyées.</dd></div>
   <div><dt>D'où viennent les quêtes ?</dt><dd>De DofusDB. L'ordre est calculé à partir de ces données, et quelques ressources peuvent manquer.</dd></div>
 </dl></div></section>
-<footer><div class="w"><p>Kompagnon est un projet de fan, sans lien avec Ankama. Dofus, ses noms et ses illustrations appartiennent à Ankama. Données : DofusDB.</p></div></footer>
+<footer><div class="w"><p>Développé par Blayto. Kompagnon est un projet de fan, sans lien avec Ankama. Dofus, ses noms et ses illustrations appartiennent à Ankama. Données : DofusDB.</p></div></footer>
 
 <script>
 {
