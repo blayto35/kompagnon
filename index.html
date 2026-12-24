@@ -36,6 +36,7 @@ header a{text-decoration:none}header a:hover{text-decoration:underline}
 .bar .on{opacity:1;border-color:var(--lime);background:#bfdc3a33}.bar img{width:100%;height:100%;object-fit:contain}
 .mini{position:absolute;right:16px;bottom:16px;width:39%;background:#212822cc;border:2px solid var(--lime);border-radius:11px;padding:10px 13px;font-size:14px;line-height:1.35}
 .mini b{display:block;font-size:15px}.mini span{color:var(--dim)}.mini div{display:flex;gap:8px;margin-top:7px}.mini div::before{content:"";width:14px;height:14px;flex:none;margin-top:2px;border:2px solid var(--dim);border-radius:4px}
+.mini em{display:block;margin-top:9px;padding:5px;border-radius:7px;background:var(--lime);color:var(--deep);font-style:normal;font-weight:700;text-align:center}
 .mini .ok::before{background:var(--lime);border-color:var(--lime)}
 .try{display:flex;align-items:center;gap:14px;margin-top:16px;color:var(--dim)}
 .key{font-family:inherit;font-size:20px;font-weight:700;line-height:1;color:var(--ink);background:var(--raise);border:1px solid var(--line);border-bottom-width:5px;border-radius:9px;padding:13px 20px;cursor:pointer}
@@ -59,14 +60,14 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:15px;color
 </head>
 <body>
 <div class="w">
-<header><a class="logo" href="#"><img src="img/icon.png" alt="">Kompagnon</a><a class="hid" href="#equipe">Équipe</a><a class="hid" href="#dofus">Dofus</a><a class="hid" href="#quetes">Quêtes</a><a class="hid" href="#chasses">Chasses</a><a href="#installer">Installer</a></header>
+<header><a class="logo" href="#"><img src="img/icon.png" alt="">Kompagnon</a><a class="hid" href="#guide">Guide</a><a class="hid" href="#equipe">Équipe</a><a class="hid" href="#dofus">Dofus</a><a class="hid" href="#quetes">Quêtes</a><a class="hid" href="#chasses">Chasses</a><a href="#installer">Installer</a></header>
 <p class="by">Développé par Blayto</p>
 <section class="hero">
   <div>
     <h1>Une touche pour changer de perso. Un guide pour tous tes Dofus.</h1>
     <p>Kompagnon s'affiche par-dessus Dofus 3. Tu passes d'un compte à l'autre dans ton ordre, tu sais toujours quelle quête faire ensuite, et tu résous tes chasses aux trésors.</p>
     <a class="dl" data-dl href="https://github.com/blayto35/kompagnon/releases/latest/download/Kompagnon-Installation.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Télécharger pour Windows</a>
-    <div class="meta">Gratuit, 141 Mo, Windows 10 et 11</div>
+    <div class="meta">Gratuit, 177 Mo, Windows 10 et 11</div>
   </div>
   <div>
     <div class="scene">
@@ -82,12 +83,21 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:15px;color
       </svg>
       <img class="perso" id="perso" src="img/c8.png" alt=""><div class="name" id="name" aria-live="polite">Brakmoule</div>
       <div class="bar" id="bar"></div>
-      <div class="mini"><b id="qn"></b><span id="qz"></span><div class="ok" id="q1"></div><div class="x" id="q2"></div></div>
+      <div class="mini"><b id="qn"></b><span id="qz"></span><div class="ok" id="q1"></div><div class="x" id="q2"></div><em>Étape faite</em></div>
     </div>
     <div class="try"><button class="key" id="f3">F3</button><span>Essaie : clique ici ou appuie sur F3, comme en jeu.</span></div>
   </div>
 </section>
 </div>
+
+<section class="part panel" id="guide"><div class="w">
+  <div class="txt"><h2>Tu vois où aller, à qui parler et quoi faire</h2>
+  <ul><li><h3>Les images du jeu</h3><p>La carte, le portrait du personnage, le monstre à battre ou l'objet à rapporter : tu reconnais tout de suite ce que tu cherches.</p></li>
+  <li><h3>Une étape à la fois</h3><p>Clique sur « Étape faite » pour passer à la suivante. Un clic sur la position copie /travel pour le chat du jeu.</p></li>
+  <li><h3>Un seul clic, et tu rejoues</h3><p>Coche par-dessus le jeu : Dofus reprend la main tout seul.</p></li>
+  <li><h3>Un mode mini</h3><p>La fenêtre se réduit à la quête en cours, dans un coin de l'écran.</p></li></ul></div>
+  <div class="duo"><img class="shot" src="img/quetes-dofus.webp" width="920" height="1400" alt="Quête du Dofus Pourpre : carte, portrait, étape en cours et bouton Étape faite" loading="lazy"><img class="shot" src="img/mini.webp" width="720" height="860" alt="Mode mini : seulement la quête en cours" loading="lazy"></div>
+</div></section>
 
 <section class="part lime" id="equipe"><div class="w">
   <img class="shot" src="img/equipe.webp" width="920" height="1400" alt="Onglet Équipe : quatre personnages dans l'ordre choisi et leurs touches">
@@ -101,23 +111,23 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:15px;color
 <section class="part" id="dofus"><div class="w">
   <div class="txt"><h2>27 Dofus, de la première quête à la dernière</h2>
   <div class="eggs"><img src="img/argente.png" alt="Dofus Argenté"><img src="img/cawotte.png" alt="Dofus Cawotte"><img src="img/emeraude.png" alt="Dofus Émeraude"><img src="img/pourpre.png" alt="Dofus Pourpre"><img src="img/turquoise.png" alt="Dofus Turquoise"><img src="img/ivoire.png" alt="Dofus Ivoire"><img src="img/ebene.png" alt="Dofus Ébène"><img src="img/ocre.png" alt="Dofus Ocre"></div>
-  <ul><li><h3>Rangés dans l'ordre où les faire</h3><p>Le prochain Dofus et la prochaine quête sont entourés en vert.</p></li>
+  <ul><li><h3>Rangés dans l'ordre où les faire</h3><p>Le prochain Dofus est entouré en vert, et sa prochaine quête s'affiche en haut.</p></li>
   <li><h3>Ta liste de courses avant de partir</h3><p>Seulement ce qui s'achète ou se prépare, avec les bonnes quantités. Un clic sur un nom le copie pour l'hôtel de vente.</p></li>
   <li><h3>Une quête dans une autre ?</h3><p>Les quêtes à faire en même temps sont regroupées. En mode mini, tu passes de l'une à l'autre sans quitter le jeu.</p></li>
   <li><h3>Tu as déjà commencé ?</h3><p>Coche ta dernière quête : toutes celles qu'il fallait faire avant se cochent aussi.</p></li></ul></div>
-  <div class="duo"><img class="shot" src="img/quetes-dofus.webp" width="920" height="1400" alt="Quêtes du Dofus Pourpre : celles à faire pendant Le trésor de Totankama sont rangées dessous" loading="lazy"><img class="shot" src="img/ressources.webp" width="920" height="1400" alt="Ressources à acheter avant de commencer le Dofus Forgelave" loading="lazy"></div>
+  <div class="duo"><img class="shot" src="img/dofus.webp" width="920" height="1400" alt="Onglet Dofus : les Dofus dans l'ordre conseillé, avec leur avancement" loading="lazy"><img class="shot" src="img/ressources.webp" width="920" height="1400" alt="Ressources à acheter avant de commencer le Dofus Forgelave" loading="lazy"></div>
 </div></section>
 
 <section class="part panel" id="quetes"><div class="w">
-  <div class="duo"><img class="shot" src="img/toutes.webp" width="920" height="1400" alt="Onglet Toutes les quêtes, par palier de niveau" loading="lazy"><img class="shot" src="img/monde.webp" width="920" height="1400" alt="Tour du monde d'Emma Tompouce : les donjons à faire dans l'ordre" loading="lazy"></div>
+  <div class="duo"><img class="shot" src="img/toutes.webp" width="920" height="1400" alt="Onglet Quêtes : la quête du moment, puis les paliers de niveau" loading="lazy"><img class="shot" src="img/monde.webp" width="920" height="1400" alt="Tour du monde d'Emma Tompouce : les donjons à faire dans l'ordre" loading="lazy"></div>
   <div class="txt"><h2>Et si tu faisais toutes les quêtes ?</h2>
   <p>Plus de 1 000 quêtes, du niveau 1 au niveau 200, dans un seul parcours.</p>
   <ul><li><h3>Moins d'allers-retours</h3><p>L'ordre respecte les prérequis, puis enchaîne les quêtes proches les unes des autres.</p></li>
   <li><h3>Adapté à ton personnage</h3><p>Les quêtes d'une autre classe ou d'un autre alignement disparaissent de la liste.</p></li>
   <li><h3>Seul ou à plusieurs ?</h3><p>Un logo indique combien de personnes prévoir. C'est un repère, que tu peux modifier pour chaque quête.</p></li>
   <li><h3>Alignement et ordres</h3><p>Bonta ou Brâkmar, par niveau d'alignement. Les apprentissages de ton ordre et ses avis de recherche ont leur propre onglet.</p></li>
-  <li><h3>Les deux tours du monde</h3><p>Les séries de Metag Robill et d'Emma Tompouce, donjon après donjon, dans leur propre onglet.</p></li>
-  <li><h3>Chacun sa progression</h3><p>Le guide suit le personnage que tu joues. Tu peux aussi cocher pour toute l'équipe.</p></li></ul></div>
+  <li><h3>Les deux tours du monde</h3><p>Les séries de Metag Robill et d'Emma Tompouce, donjon après donjon, dans l'onglet Donjons.</p></li>
+  <li><h3>Chacun sa progression</h3><p>Choisis le personnage affiché, laisse le guide suivre celui que tu joues, ou coche pour toute l'équipe.</p></li></ul></div>
 </div></section>
 
 <section class="part lime" id="chasses"><div class="w">
